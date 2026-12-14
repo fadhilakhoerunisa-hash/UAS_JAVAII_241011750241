@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="LaporanObat"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <queryString language="SQL">
+        <![CDATA[SELECT * FROM tb_obat ORDER BY kode_obat ASC]]>
+    </queryString>
+
+    <field name="kode_obat" class="java.lang.String"/>
+    <field name="nama_obat" class="java.lang.String"/>
+    <field name="jenis_produk" class="java.lang.String"/>
+    <field name="kategori" class="java.lang.String"/>
+    <field name="tgl_kadaluarsa" class="java.sql.Date"/>
+    <field name="satuan" class="java.lang.String"/>
+    <field name="stok" class="java.lang.Integer"/>
+    <field name="harga" class="java.lang.Double"/>
+    <field name="keterangan" class="java.lang.String"/>
+
+    <title>
+        <band height="64">
+            <staticText>
+                <reportElement x="0" y="4" width="802" height="26"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LAPORAN DATA OBAT & ALAT KESEHATAN]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="0" y="30" width="802" height="20"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="11"/>
+                </textElement>
+                <text><![CDATA[Apotek Kawan Sehat — Sistem Pendataan Obat & Alkes]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="56" width="802" height="1"/>
+                <graphicElement>
+                    <pen lineWidth="1.5" lineColor="#334155"/>
+                </graphicElement>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="28">
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="0" width="32" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[No]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="32" y="0" width="68" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Kode]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="100" y="0" width="140" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nama Obat / Alkes]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="240" y="0" width="78" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Jenis]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="318" y="0" width="102" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Kategori]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="420" y="0" width="76" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Kadaluarsa]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="496" y="0" width="52" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Satuan]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="548" y="0" width="44" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="5">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Stok]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="592" y="0" width="78" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="4" rightPadding="5">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Harga (Rp)]]></text>
+            </staticText>
+            <staticText>
+                <reportElement mode="Opaque" x="670" y="0" width="132" height="28" backcolor="#E2E8F0"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.6" lineColor="#94A3B8"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Keterangan]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22" splitType="Stretch">
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="32" height="22"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="32" y="0" width="68" height="22"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{kode_obat}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="100" y="0" width="140" height="22"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{nama_obat}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="240" y="0" width="78" height="22"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{jenis_produk}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="318" y="0" width="102" height="22"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression>
+            </textField>
+            <textField pattern="dd-MM-yyyy" isBlankWhenNull="true">
+                <reportElement stretchType="RelativeToBandHeight" x="420" y="0" width="76" height="22"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{tgl_kadaluarsa}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="496" y="0" width="52" height="22"/>
+                <box leftPadding="4" rightPadding="4">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0" isBlankWhenNull="true">
+                <reportElement stretchType="RelativeToBandHeight" x="548" y="0" width="44" height="22"/>
+                <box leftPadding="4" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0" isBlankWhenNull="true">
+                <reportElement stretchType="RelativeToBandHeight" x="592" y="0" width="78" height="22"/>
+                <box leftPadding="4" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{harga}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement stretchType="RelativeToBandHeight" x="670" y="0" width="132" height="22"/>
+                <box leftPadding="5" rightPadding="5">
+                    <pen lineWidth="0.5" lineColor="#CBD5E1"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="24">
+            <textField pattern="dd-MM-yyyy HH:mm">
+                <reportElement x="0" y="4" width="300" height="16"/>
+                <textElement verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Dicetak: " + new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="602" y="4" width="150" height="16"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER} + " dari "]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement x="752" y="4" width="50" height="16"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="SansSerif" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+</jasperReport>
